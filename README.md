@@ -10,7 +10,6 @@ Repositori pendamping laporan tugas kelompok mata kuliah **Sistem Operasi (USA-W
 ## Isi Repositori
 - `k6_demo_adb.sh` — Skrip bash opsional (Linux, macOS, atau Git Bash) untuk menjalankan pengamatan arsitektur, keamanan, manajemen daya (Doze & App Standby), serta model izin Android lewat `adb`.
 - `log_Satrio (1).txt` — Log keluaran perintah `adb` pada Android Emulator `Small Phone` (Android 14, API 34, `emulator-5554`).
-- Tangkapan layar bukti pengamatan (Gambar 5.1–5.5b).
 
 ## Cara Menjalankan Skrip
 Pastikan Android Emulator atau perangkat Android dengan *USB debugging* sudah terhubung (`adb devices`), lalu jalankan:
