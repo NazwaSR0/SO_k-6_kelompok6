@@ -1,0 +1,72 @@
+LOG PRAKTIKUM - SATRIO
+AVD: Small Phone | Android 14 (API 34) | Google APIs | x86_64
+Hostname: satrio
+
+PS C:\Users\satrio_\AppData\Local\Android\Sdk\platform-tools> hostname
+satrio
+PS C:\Users\satrio_\AppData\Local\Android\Sdk\platform-tools> .\adb version
+Android Debug Bridge version 1.0.41
+Version 37.0.3-16887417
+Installed as C:\Users\satrio_\AppData\Local\Android\Sdk\platform-tools\adb.exe
+Running on Windows 10.0.26300
+PS C:\Users\satrio_\AppData\Local\Android\Sdk\platform-tools> .\adb devices
+List of devices attached
+emulator-5554   device
+
+PS C:\Users\satrio_\AppData\Local\Android\Sdk\platform-tools> .\adb shell
+emu64xa:/ $ getprop ro.build.version.release
+14
+emu64xa:/ $ getprop ro.build.version.sdk
+34
+
+emu64xa:/ $ pm list packages | grep -i -E "camera|contacts|calculator"
+package:com.android.providers.contacts
+package:com.google.android.contacts
+package:com.android.providers.contacts.auto_generated_rro_product__
+package:com.android.camera2
+package:com.android.cameraextensions
+
+emu64xa:/ $ dumpsys package com.android.camera2 | grep -A15 "runtime permissions"
+      runtime permissions:
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.ACCESS_FINE_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.CAMERA: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.RECORD_AUDIO: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+      enabledComponents:
+        com.android.camera.CameraLauncher
+
+emu64xa:/ $ uname -a
+Linux localhost 6.1.23-android14-4-00257-g7e35917775b8-ab9964412 #1 SMP PREEMPT Mon Apr 17 20:50:58 UTC 2023 x86_64 Toybox
+emu64xa:/ $ id
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+emu64xa:/ $ getenforce
+Enforcing
+
+emu64xa:/ $ monkey -p com.android.camera2 -c android.intent.category.LAUNCHER 1
+Events injected: 1
+## Network stats: elapsed time=133ms (0ms mobile, 0ms wifi, 133ms not connected)
+
+emu64xa:/ $ ps -A | grep -E "zygote|system_server|com.android.camera2"
+root           358     1   14676312 117712 0                   0 S zygote64
+system         582   358   15969492 269680 0                   0 S system_server
+webview_zygote 1351  358   14618784  60156 0                   0 S webview_zygote
+u0_a146       7216   358   14882976 146336 0                   0 R com.android.camera2
+
+emu64xa:/ $ dumpsys package com.android.camera2 | grep userId=
+(tidak ada output)
+emu64xa:/ $ dumpsys package com.android.camera2 | grep -i -E "uid|appId"
+    uid=10146 gids=[] type=0 prot=signature
+    appId=10146
+    installerPackageUid=-1
+
+emu64xa:/ $ ls -l /dev | grep -i binder
+lrwxrwxrwx  1 root        root              20 2026-12-02 03:54 binder -> /dev/binderfs/binder
+drwxr-xr-x  4 root        root               0 2026-12-02 03:54 binderfs
+lrwxrwxrwx  1 root        root              22 2026-12-02 03:54 hwbinder -> /dev/binderfs/hwbinder
+lrwxrwxrwx  1 root        root              23 2026-12-02 03:54 vndbinder -> /dev/binderfs/vndbinder
+
+CATATAN:
+- PKG yang dipilih: com.android.camera2, izin: android.permission.CAMERA (granted=true)
+- Perintah dumpsys ... | grep userId= tidak menampilkan hasil di Android 14 emulator ini.
+  UID aplikasi diperoleh dari grep -i -E "uid|appId": uid=10146 (sesuai u0_a146 = 10000 + 146).
